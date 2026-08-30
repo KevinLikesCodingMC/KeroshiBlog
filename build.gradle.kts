@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "org.keroshi"
-version = "1.0.0-SNAPSHOT1"
+version = "1.0.0-SNAPSHOT2"
 
 java {
 	toolchain {

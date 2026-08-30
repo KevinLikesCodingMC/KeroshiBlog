@@ -1,6 +1,14 @@
 import { marked } from "marked";
+import markedKatex from "marked-katex-extension";
+import "katex/dist/katex.min.css";
 import { TetrisDecoder } from "./tetris/decoder.js";
 import { TetrisRenderer } from "./tetris/render.js";
+
+marked.use(
+	markedKatex({
+		throwOnError: false
+	})
+);
 
 
 export function renderMarkdown(markdown) {

@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+	base: "/dist/",
 	build: {
 		outDir: '../src/main/resources/static/dist',
 		emptyOutDir: true,
@@ -8,7 +9,7 @@ export default defineConfig({
 			input: './src/main.js',
 			output: {
 				entryFileNames: 'app.js',
-				assetFileNames: 'app.[ext]',
+				assetFileNames: "app.[ext]",
 			},
 		},
 	},

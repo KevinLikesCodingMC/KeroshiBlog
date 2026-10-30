@@ -15,16 +15,20 @@
 	<input type="hidden" id="contentInput"
 		   th:value="${article.content}">
 
-	<div>
-		<span class="text-muted">
-			<span th:text="#{article.create_time}"></span>
-			<span th:text="${article.createTime}"></span>
-		</span><br>
-		<span class="text-muted">
-			<span th:text="#{article.update_time}"></span>
-			<span th:text="${article.updateTime}"></span>
-		</span><br>
-	</div>
+		<div>
+			<span class="text-muted">
+				<span th:text="#{article.published_at}"></span>
+				<time data-local-datetime
+					  th:datetime="${article.createTime}"
+					  th:text="${article.createTime}"></time>
+			</span><br>
+			<span class="text-muted">
+				<span th:text="#{article.updated_at}"></span>
+				<time data-local-datetime
+					  th:datetime="${article.updateTime}"
+					  th:text="${article.updateTime}"></time>
+			</span><br>
+		</div>
 </div>
 
 <div th:replace="~{fragments :: footer}"></div>

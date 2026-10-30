@@ -5,6 +5,8 @@ window.bootstrap = bootstrap;
 
 import './keroshi.css';
 
+import "./time/local-datetime.js";
+
 import "./user/register.js";
 import "./user/login.js";
 import "./user/logout.js";

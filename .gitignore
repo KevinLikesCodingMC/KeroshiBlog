@@ -43,3 +43,6 @@ src/main/resources/static/dist/*
 # h2
 testdb.mv.db
 testdb.trace.db
+
+# runtime data
+/data/

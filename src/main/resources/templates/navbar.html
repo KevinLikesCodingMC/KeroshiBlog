@@ -11,6 +11,11 @@
 
 			<div class="collapse navbar-collapse" id="top-bar">
 				<ul class="navbar-nav me-auto mb-2 mb-sm-0">
+					<li class="nav-item">
+						<a class="nav-link" th:href="@{/article/list}">
+							<span th:text="#{article.list}"></span>
+						</a>
+					</li>
 					<li class="nav-item dropdown">
 						<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 							<span th:text="#{setting.language}"></span>

@@ -8,6 +8,7 @@ import org.keroshi.keroshiblog.service.ArticleService;
 import org.keroshi.keroshiblog.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -25,6 +26,17 @@ public class ArticleController {
 	) {
 		this.articleService = articleService;
 		this.userService = userService;
+	}
+
+	@GetMapping("/article/list")
+	public String articleList(Model model) {
+		var articles = articleService.getPublishedArticles()
+				.stream()
+				.map(ArticleResponse :: from)
+				.toList();
+		model.addAttribute("articles", articles);
+
+		return "article/list";
 	}
 
 	@RequestMapping("/article/manage")

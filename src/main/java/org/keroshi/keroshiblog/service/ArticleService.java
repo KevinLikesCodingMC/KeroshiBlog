@@ -42,6 +42,10 @@ public class ArticleService {
 		return this.articleRepository.findAll();
 	}
 
+	public List<Article> getPublishedArticles() {
+		return articleRepository.findByHiddenFalseOrderByCreateTimeDesc();
+	}
+
 	public List<Article> getArticlesByUserId(Long id) {
 		return articleRepository.findByAuthorId(id);
 	}

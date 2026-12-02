@@ -1,0 +1,66 @@
+package org.keroshi.keroshiblog.repository;
+
+import org.junit.jupiter.api.Test;
+import org.keroshi.keroshiblog.domain.Article;
+import org.keroshi.keroshiblog.domain.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@SpringBootTest(properties =
+		"spring.datasource.url=jdbc:h2:mem:article-repository-test")
+@Transactional
+class ArticleRepositoryTest {
+	@Autowired
+	private ArticleRepository articleRepository;
+
+	@Autowired
+	private UserRepository userRepository;
+
+	@Test
+	void findsOnlyPublishedArticlesNewestFirst() {
+		User author = createAuthor();
+		articleRepository.saveAll(List.of(
+				createArticle(author, "older", "2026-10-28T10:00:00Z", false),
+				createArticle(author, "draft", "2026-10-30T10:00:00Z", true),
+				createArticle(author, "newer", "2026-10-29T10:00:00Z", false)
+		));
+
+		List<String> names = articleRepository
+				.findByHiddenFalseOrderByCreateTimeDesc()
+				.stream()
+				.map(Article::getName)
+				.toList();
+
+		assertEquals(List.of("newer", "older"), names);
+	}
+
+	private User createAuthor() {
+		User user = new User();
+		user.setUsername("public-list-author");
+		user.setUsernameNormalized("public-list-author");
+		user.setPasswordHash("test-password-hash");
+		user.setRegisterTime(Instant.parse("2026-10-01T00:00:00Z"));
+		return userRepository.save(user);
+	}
+
+	private Article createArticle(
+			User author,
+			String name,
+			String createTime,
+			boolean hidden
+	) {
+		Article article = new Article();
+		article.setName(name);
+		article.setAuthor(author);
+		article.setCreateTime(Instant.parse(createTime));
+		article.setUpdateTime(Instant.parse(createTime));
+		article.setHidden(hidden);
+		return article;
+	}
+}

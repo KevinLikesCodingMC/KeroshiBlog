@@ -4,3 +4,12 @@
 .keroshi-green-navbar {
 	background-color: rgba(227, 242, 253, 0.500);
 }
+
+.article-list-card {
+	transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.article-list-card:hover {
+	border-color: rgba(13, 110, 253, 0.35);
+	transform: translateY(-2px);
+}

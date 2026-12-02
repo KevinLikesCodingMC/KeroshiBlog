@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh" th:lang="${#locale.language}">
+<head>
+	<th:block th:replace="~{fragments :: meta}"></th:block>
+	<th:block th:replace="~{fragments :: resources}"></th:block>
+
+	<title th:text="#{article.list}"></title>
+</head>
+<body>
+
+<div th:replace="~{fragments :: header-blog}"></div>
+
+<main class="container py-4">
+	<h1 class="mb-4" th:text="#{article.latest}"></h1>
+
+	<div class="text-center text-muted py-5" th:if="${#lists.isEmpty(articles)}">
+		<p class="mb-0" th:text="#{article.empty_public}"></p>
+	</div>
+
+	<div class="row g-4" th:unless="${#lists.isEmpty(articles)}">
+		<div class="col-12" th:each="article : ${articles}">
+			<article class="card article-list-card shadow-sm">
+				<div class="card-body">
+					<h2 class="card-title h4">
+						<a class="stretched-link text-decoration-none"
+						   th:href="@{/article/view/{id}(id=${article.id})}"
+						   th:utext="${article.title}"></a>
+					</h2>
+					<div class="text-muted small">
+						<span th:text="${article.authorName}"></span>
+						<span aria-hidden="true"> · </span>
+						<time data-local-datetime
+							  th:datetime="${article.createTime}"
+							  th:text="${article.createTime}"></time>
+					</div>
+				</div>
+			</article>
+		</div>
+	</div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

@@ -35,7 +35,8 @@
 					</li>
 
 					<li class="nav-item" th:if="${currentUser != null}">
-						<a class="nav-link" th:href="${currentUser.admin} ? @{/admin} : @{/article/manage}">
+						<a class="nav-link" th:href="${currentUser.admin} ? @{/admin} : @{/article/manage}"
+						   target="_blank" rel="noopener">
 							<span th:text="#{admin.admin}"></span>
 						</a>
 					</li>

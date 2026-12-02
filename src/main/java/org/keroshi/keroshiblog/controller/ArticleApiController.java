@@ -17,7 +17,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 public class ArticleApiController {
@@ -57,15 +56,24 @@ public class ArticleApiController {
 			return Result.fail("401 UNAUTHORIZED");
 		}
 
-		User user = userOptional.get();
-		List<Article> articles = articleService.getArticlesByUser(user);
+		return Result.ok(articleResponses(articleService.getArticlesByUser(userOptional.get())));
+	}
 
-		List<ArticleResponse> articleResponses = articles
-				.stream()
-				.map(ArticleResponse :: from)
-				.collect(Collectors.toList());
+	@GetMapping("/api/article/list/all")
+	public Result<List<ArticleResponse>> apiArticleListAll(HttpSession session) {
+		Optional<User> userOptional = userService.getUser(session);
+		if (userOptional.isEmpty()) {
+			return Result.fail("401 UNAUTHORIZED");
+		}
+		if (! userOptional.get().isAdmin()) {
+			return Result.fail("403 FORBIDDEN");
+		}
 
-		return Result.ok(articleResponses);
+		return Result.ok(articleResponses(articleService.getAllArticles()));
+	}
+
+	private List<ArticleResponse> articleResponses(List<Article> articles) {
+		return articles.stream().map(ArticleResponse :: from).toList();
 	}
 
 	@PostMapping("/api/article/edit")

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh" th:lang="${#locale.language}">
+<head>
+	<th:block th:replace="~{fragments :: meta}"></th:block>
+	<th:block th:replace="~{fragments :: resources}"></th:block>
+
+	<title th:text="#{article.mine}"></title>
+</head>
+<body>
+
+<div th:replace="~{fragments :: header-blog}"></div>
+
+<main class="container py-4" id="articleManage" th:data-list-url="@{/api/article/list/me}">
+	<h1 th:text="#{article.mine}"></h1>
+	<th:block th:replace="~{article/management-table :: management-table}"></th:block>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

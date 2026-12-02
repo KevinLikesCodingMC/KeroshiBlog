@@ -9,7 +9,7 @@
 			   th:text="#{admin.dashboard}">Dashboard</a>
 		</li>
 		<li class="nav-item">
-			<a class="nav-link" th:href="@{/article/manage}"
+			<a class="nav-link" th:href="@{/admin/article/manage}"
 			   th:classappend="${activePage == 'articles'} ? 'active'"
 			   th:attr="aria-current=${activePage == 'articles'} ? 'page' : null"
 			   th:text="#{article.manage}">Manage Articles</a>

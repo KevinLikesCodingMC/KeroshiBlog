@@ -56,7 +56,7 @@ if (articleManage) {
 	}
 
 	async function loadArticleList() {
-		const response = await fetch("/api/article/list/me", {
+		const response = await fetch(articleManage.dataset.listUrl, {
 			method: "GET",
 			headers: {
 				"Accept": "application/json",

@@ -39,15 +39,13 @@ public class ArticleController {
 		return "article/list";
 	}
 
-	@RequestMapping("/article/manage")
-	public String articleManage(
-			HttpSession session
-	) {
-		if (session.getAttribute("userId") == null) {
+	@GetMapping("/article/me")
+	public String myArticles(HttpSession session) {
+		if (userService.getUser(session).isEmpty()) {
 			return "redirect:/login";
 		}
 
-		return "article/manage";
+		return "article/me";
 	}
 
 	@RequestMapping("/article/edit/{id}")

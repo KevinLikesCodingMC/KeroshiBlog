@@ -1,0 +1,36 @@
+<th:block th:fragment="management-table">
+	<button type="button" class="btn btn-primary" id="newBtn">
+		<span th:text="#{article.new}"></span>
+	</button>
+	<button type="button" class="btn btn-outline-secondary" id="refreshBtn">
+		<span th:text="#{article.refresh}"></span>
+	</button>
+	<br><br>
+
+	<h2 th:text="#{article.list}"></h2>
+
+	<div class="table-responsive" id="articleList">
+
+		<div class="d-none">
+			<button id="viewBtn" class="btn btn-sm btn-outline-info me-1">
+				<span th:text="#{article.view}"></span>
+			</button>
+			<button id="editBtn" class="btn btn-sm btn-outline-primary me-1">
+				<span th:text="#{article.edit}"></span>
+			</button>
+		</div>
+
+		<table class="table">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th th:text="#{article.name}"></th>
+					<th th:text="#{article.create_time}"></th>
+					<th th:text="#{article.author}"></th>
+					<th th:text="#{article.action}"></th>
+				</tr>
+			</thead>
+			<tbody id="articleTableBody"></tbody>
+		</table>
+	</div>
+</th:block>

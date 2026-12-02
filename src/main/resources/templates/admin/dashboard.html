@@ -12,7 +12,7 @@
 
 <div class="container py-4">
 	<div class="d-flex">
-		<div th:replace="~{admin/sidebar :: admin-sidebar}"></div>
+		<div th:replace="~{admin/sidebar :: admin-sidebar('dashboard')}"></div>
 
 		<div class="p-3 flex-grow-1">
 			<h1 th:text="#{dashboard.title}"></h1>

@@ -1,7 +1,7 @@
 # Keroshi Blog
 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0SNAPSHOT1-orange.svg?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.0--SNAPSHOT2-orange.svg?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/KevinLikesCodingMC/KeroshiBlog?style=for-the-badge&logo=github&color=yellow)
 
 ![Java](https://img.shields.io/badge/Java_25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)

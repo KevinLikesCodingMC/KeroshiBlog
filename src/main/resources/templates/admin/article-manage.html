@@ -16,8 +16,7 @@
 
 		<main class="p-3 flex-grow-1 overflow-hidden" id="articleManage"
 		      th:data-list-url="@{/api/article/list/all}">
-			<h1 th:text="#{article.manage}"></h1>
-			<th:block th:replace="~{article/management-table :: management-table}"></th:block>
+			<th:block th:replace="~{article/management-table :: management-table(#{article.manage})}"></th:block>
 		</main>
 	</div>
 </div>

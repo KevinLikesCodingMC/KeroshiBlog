@@ -11,8 +11,7 @@
 <div th:replace="~{fragments :: header-blog}"></div>
 
 <main class="container py-4" id="articleManage" th:data-list-url="@{/api/article/list/me}">
-	<h1 th:text="#{article.mine}"></h1>
-	<th:block th:replace="~{article/management-table :: management-table}"></th:block>
+	<th:block th:replace="~{article/management-table :: management-table(#{article.mine})}"></th:block>
 </main>
 
 <div th:replace="~{fragments :: footer}"></div>

@@ -13,3 +13,7 @@
 	border-color: rgba(13, 110, 253, 0.35);
 	transform: translateY(-2px);
 }
+
+.article-visibility-public {
+	color: #00DB00;
+}

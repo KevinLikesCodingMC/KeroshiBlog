@@ -1,36 +1,56 @@
-<th:block th:fragment="management-table">
-	<button type="button" class="btn btn-primary" id="newBtn">
-		<span th:text="#{article.new}"></span>
-	</button>
-	<button type="button" class="btn btn-outline-secondary" id="refreshBtn">
-		<span th:text="#{article.refresh}"></span>
-	</button>
-	<br><br>
-
-	<h2 th:text="#{article.list}"></h2>
-
-	<div class="table-responsive" id="articleList">
-
-		<div class="d-none">
-			<button id="viewBtn" class="btn btn-sm btn-outline-info me-1">
-				<span th:text="#{article.view}"></span>
-			</button>
-			<button id="editBtn" class="btn btn-sm btn-outline-primary me-1">
-				<span th:text="#{article.edit}"></span>
-			</button>
-		</div>
-
-		<table class="table">
-			<thead>
-				<tr>
-					<th>#</th>
-					<th th:text="#{article.name}"></th>
-					<th th:text="#{article.create_time}"></th>
-					<th th:text="#{article.author}"></th>
-					<th th:text="#{article.action}"></th>
-				</tr>
-			</thead>
-			<tbody id="articleTableBody"></tbody>
-		</table>
+<th:block th:fragment="management-table(heading)">
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+		<h1 class="h2 mb-0" th:text="${heading}"></h1>
+		<button type="button" class="btn btn-primary" id="newBtn" th:text="#{article.new}"></button>
 	</div>
+
+	<div class="d-flex flex-wrap align-items-center gap-2 border rounded bg-body-tertiary p-3 mb-4">
+		<label class="mb-0" for="articleVisibility" th:text="#{article.visibility}"></label>
+		<select class="form-select w-auto" id="articleVisibility">
+			<option value="" th:text="#{article.all_statuses}"></option>
+			<option value="public" th:text="#{article.public}"></option>
+			<option value="hidden" th:text="#{article.hidden}"></option>
+		</select>
+		<button type="button" class="btn btn-outline-secondary" id="refreshBtn" th:text="#{article.refresh}"></button>
+	</div>
+
+	<section class="card shadow-sm overflow-hidden" th:aria-label="#{article.list}">
+
+		<p class="px-3 py-3 mb-0 text-body-secondary" id="articleListStatus" role="status"
+		   th:text="#{article.loading}" th:data-loading="#{article.loading}"
+		   th:data-empty="#{article.empty_management}" th:data-no-matches="#{article.no_matches}"
+		   th:data-load-error="#{article.load_error}" th:data-create-error="#{article.create_error}"></p>
+
+		<div class="table-responsive" id="articleList" hidden>
+			<table class="table table-hover align-middle mb-0">
+				<thead class="table-light">
+					<tr>
+						<th scope="col" class="ps-3" th:text="#{article.management_name}"></th>
+						<th scope="col" th:text="#{article.name}"></th>
+						<th scope="col" th:text="#{article.author}"></th>
+						<th scope="col" th:text="#{article.visibility}"></th>
+						<th scope="col" th:text="#{article.update_time}"></th>
+						<th scope="col" class="pe-3" th:text="#{article.action}"></th>
+					</tr>
+				</thead>
+				<tbody id="articleTableBody"></tbody>
+			</table>
+		</div>
+	</section>
+
+	<template id="articleRow">
+		<tr>
+			<th scope="row" class="ps-3 text-break fw-normal" data-field="name"></th>
+			<td class="text-break" data-field="title"></td>
+			<td class="text-break" data-field="author"></td>
+			<td><span class="text-nowrap small" data-field="visibility"></span></td>
+			<td class="text-nowrap text-body-secondary"><time data-field="date"></time></td>
+			<td class="pe-3">
+				<div class="d-inline-flex gap-2">
+					<a class="btn btn-sm btn-outline-secondary" data-action="view" th:text="#{article.view}"></a>
+					<a class="btn btn-sm btn-outline-primary" data-action="edit" th:text="#{article.edit}"></a>
+				</div>
+			</td>
+		</tr>
+	</template>
 </th:block>

@@ -21,14 +21,13 @@
 
 <div th:replace="~{fragments :: header-blog}"></div>
 
-<div class="container p-3">
-	<h1 th:text="#{article.article_edit}"></h1>
-	<h4>
-		<span th:text="#{article.article_view}"></span>
-		<a id="viewArticleLink"></a>
-	</h4>
+<main class="container p-3">
+	<form id="articleEditForm"
+	      th:data-save-url="@{/api/article/edit}">
+		<header class="border-bottom pb-3 mb-4">
+			<h1 class="h3 mb-0" th:text="#{article.article_edit}"></h1>
+		</header>
 
-	<form id="articleEditForm">
 		<label for="nameInput"
 			   class="h4 mb-3 fw-normal"
 			   th:text="#{article.article_name}"
@@ -46,7 +45,7 @@
 		></label>
 		<div id="contentEditor"></div><br>
 
-		<h1 class="h4 mb-3 fw-normal" th:text="#{article.article_status}"></h1>
+		<h2 class="h4 mb-3 fw-normal" th:text="#{article.article_status}"></h2>
 		<div class="form-check form-switch">
 			<input class="form-check-input" type="checkbox" id="isHidden"
 				   th:checked="${article.hidden}"
@@ -54,13 +53,28 @@
 
 			<label class="form-check-label" for="isHidden"
 				   th:text="#{article.article_hidden}"></label>
-		</div><br>
+		</div>
 
-		<button class="btn btn-primary py-2" type="submit"
-		        th:text="#{article.submit}"></button>
+		<div class="d-flex align-items-center gap-2 mt-3">
+			<a id="viewArticleLink" class="btn btn-outline-secondary flex-shrink-0"
+			   target="_blank" rel="noopener"
+			   th:href="@{/article/view/{id}(id=${article.id})}"
+			   th:text="#{article.article_view}"></a>
+			<button id="saveArticleButton" class="btn btn-primary flex-shrink-0" type="submit"
+			        th:text="#{article.submit}"></button>
+			<p id="articleSaveStatus" class="small mb-0" role="status"
+			   th:data-saving="#{article.saving}"
+			   th:data-saved="#{article.saved}"
+			   th:data-unsaved="#{article.unsaved}"
+			   th:data-login-required="#{article.save_login_required}"
+			   th:data-forbidden="#{article.save_forbidden}"
+			   th:data-missing="#{article.save_missing}"
+			   th:data-network-error="#{article.save_network_error}"
+			   th:data-save-error="#{article.save_error}"></p>
+		</div>
 	</form>
 
-</div>
+</main>
 
 <div th:replace="~{fragments :: footer}"></div>
 

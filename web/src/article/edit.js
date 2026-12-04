@@ -6,6 +6,29 @@ if (form) {
 
 	const nameInput = document.getElementById("nameInput");
 	const isHiddenInput = document.getElementById("isHidden");
+	const saveButton = document.getElementById("saveArticleButton");
+	const saveStatus = document.getElementById("articleSaveStatus");
+
+	function showSaveStatus(message, style = "secondary") {
+		saveStatus.classList.remove("text-secondary", "text-success", "text-danger");
+		saveStatus.classList.add(`text-${style}`);
+		saveStatus.textContent = saveStatus.dataset[message];
+	}
+
+	function markUnsaved() {
+		const unsaved = updateLeaveWarning();
+		if (!saveButton.disabled) {
+			showSaveStatus(unsaved ? "unsaved" : "saved", unsaved ? "secondary" : "success");
+		}
+	}
+
+	nameInput.addEventListener("input", markUnsaved);
+	isHiddenInput.addEventListener("change", markUnsaved);
+	const trackDocChange = EditorView.updateListener.of((update) => {
+		if (update.docChanged) {
+			markUnsaved();
+		}
+	});
 
 	nameInput.addEventListener("keydown", (event) => {
 		if (event.key === "Enter") {
@@ -19,7 +42,7 @@ if (form) {
 	const titleEditor = new EditorView({
 		state: EditorState.create({
 			doc: title,
-			extensions: [basicSetup]
+			extensions: [basicSetup, trackDocChange]
 		}),
 		parent: document.getElementById("titleEditor")
 	});
@@ -27,33 +50,83 @@ if (form) {
 	const contentEditor = new EditorView({
 		state: EditorState.create({
 			doc: content,
-			extensions: [basicSetup]
+			extensions: [basicSetup, trackDocChange]
 		}),
 		parent: document.getElementById("contentEditor")
 	});
 
-	form.addEventListener("submit", async (e) => {
-		e.preventDefault();
-
-		const id = document.body.dataset.id;
-		const name = nameInput.value;
-		const title = titleEditor.state.doc.toString();
-		const content = contentEditor.state.doc.toString();
-		const hidden = isHiddenInput.checked;
-
-
-		const csrfToken = document.querySelector('meta[name="_csrf"]').content;
-		const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
-
-		const response = await fetch("/api/article/edit", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				[csrfHeader]: csrfToken,
-			},
-			body: JSON.stringify({
-				id, name, title, content, hidden
-			}),
+	function articlePayload() {
+		return JSON.stringify({
+			id: document.body.dataset.id,
+			name: nameInput.value,
+			title: titleEditor.state.doc.toString(),
+			content: contentEditor.state.doc.toString(),
+			hidden: isHiddenInput.checked
 		});
+	}
+
+	let savedPayload = articlePayload();
+
+	function confirmLeave(event) {
+		event.preventDefault();
+		event.returnValue = true;
+	}
+
+	function updateLeaveWarning() {
+		const unsaved = savedPayload !== articlePayload();
+		if (unsaved) {
+			window.addEventListener("beforeunload", confirmLeave);
+		} else {
+			window.removeEventListener("beforeunload", confirmLeave);
+		}
+		return unsaved;
+	}
+
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (saveButton.disabled) {
+			return;
+		}
+
+		const body = articlePayload();
+		saveButton.disabled = true;
+		showSaveStatus("saving");
+
+		try {
+			const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+			const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+			const response = await fetch(form.dataset.saveUrl, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					[csrfHeader]: csrfToken,
+				},
+				body,
+			}).catch(() => null);
+			const result = await response?.json().catch(() => null);
+
+			if (!response) {
+				showSaveStatus("networkError", "danger");
+			} else if (response.status === 401 || result?.code === "401 UNAUTHORIZED") {
+				showSaveStatus("loginRequired", "danger");
+			} else if (response.status === 403 || result?.code === "403 FORBIDDEN") {
+				showSaveStatus("forbidden", "danger");
+			} else if (result?.code === "ARTICLE_NOT_EXIST") {
+				showSaveStatus("missing", "danger");
+			} else if (response.ok && result?.success === true) {
+				savedPayload = body;
+				if (updateLeaveWarning()) {
+					showSaveStatus("unsaved");
+				} else {
+					showSaveStatus("saved", "success");
+				}
+			} else {
+				showSaveStatus("saveError", "danger");
+			}
+		} catch {
+			showSaveStatus("saveError", "danger");
+		} finally {
+			saveButton.disabled = false;
+		}
 	});
 }

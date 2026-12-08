@@ -29,9 +29,7 @@
 					<div class="text-muted small">
 						<span th:text="${article.authorName}"></span>
 						<span aria-hidden="true"> · </span>
-						<time data-local-datetime
-							  th:datetime="${article.createTime}"
-							  th:text="${article.createTime}"></time>
+						<time th:replace="~{fragments :: article-time(${article.createTime})}"></time>
 					</div>
 				</div>
 			</article>

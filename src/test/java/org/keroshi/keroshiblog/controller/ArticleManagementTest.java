@@ -2,6 +2,7 @@ package org.keroshi.keroshiblog.controller;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.keroshi.keroshiblog.domain.Article;
 import org.keroshi.keroshiblog.domain.User;
 import org.keroshi.keroshiblog.repository.UserRepository;
 import org.keroshi.keroshiblog.service.ArticleService;
@@ -63,6 +64,30 @@ class ArticleManagementTest {
 		mockMvc.perform(get("/api/article/list/me").sessionAttr("userId", admin.getId()))
 				.andExpect(jsonPath("$.data", hasSize(1)))
 				.andExpect(jsonPath("$.data[0].authorName").value("admin"));
+	}
+
+	@Test
+	void publicArticlePagesRenderFormattedTimestampsInHtml() throws Exception {
+		User author = createUser("author", false);
+		Article article = new Article();
+		article.setName("Published article");
+		article.setAuthor(author);
+		article.setHidden(false);
+		article.setCreateTime(Instant.parse("2026-12-07T18:04:05Z"));
+		article.setUpdateTime(Instant.parse("2026-12-08T07:21:22Z"));
+		articleService.saveArticle(article);
+
+		var csrf = new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "test-token");
+		var published = containsString("<time datetime=\"2026-12-07T18:04:05Z\">2026-12-08 02:04</time>");
+		var updated = containsString("<time datetime=\"2026-12-08T07:21:22Z\">2026-12-08 15:21</time>");
+
+		mockMvc.perform(get("/article/list").requestAttr("_csrf", csrf))
+				.andExpect(status().isOk())
+				.andExpect(content().string(published));
+		mockMvc.perform(get("/article/view/{id}", article.getId()).requestAttr("_csrf", csrf))
+				.andExpect(status().isOk())
+				.andExpect(content().string(published))
+				.andExpect(content().string(updated));
 	}
 
 	@Test

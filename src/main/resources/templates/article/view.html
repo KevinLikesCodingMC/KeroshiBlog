@@ -18,15 +18,11 @@
 		<div>
 			<span class="text-muted">
 				<span th:text="#{article.published_at}"></span>
-				<time data-local-datetime
-					  th:datetime="${article.createTime}"
-					  th:text="${article.createTime}"></time>
+				<time th:replace="~{fragments :: article-time(${article.createTime})}"></time>
 			</span><br>
 			<span class="text-muted">
 				<span th:text="#{article.updated_at}"></span>
-				<time data-local-datetime
-					  th:datetime="${article.updateTime}"
-					  th:text="${article.updateTime}"></time>
+				<time th:replace="~{fragments :: article-time(${article.updateTime})}"></time>
 			</span><br>
 		</div>
 </div>

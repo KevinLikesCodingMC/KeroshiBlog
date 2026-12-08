@@ -24,6 +24,10 @@
 
 <body>
 
+<time th:fragment="article-time(timestamp)"
+      th:datetime="${timestamp}"
+      th:text="${#temporals.format(timestamp, 'yyyy-MM-dd HH:mm', 'Asia/Shanghai')}"></time>
+
 <div th:fragment="header-admin">
 	<div th:replace="~{admin/navbar :: navbar-admin}"></div>
 </div>

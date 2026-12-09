@@ -21,32 +21,47 @@
 		   th:data-empty="#{article.empty_management}" th:data-no-matches="#{article.no_matches}"
 		   th:data-load-error="#{article.load_error}" th:data-create-error="#{article.create_error}"></p>
 
-		<div class="table-responsive" id="articleList" hidden>
-			<table class="table table-hover align-middle mb-0">
-				<thead class="table-light">
-					<tr>
-						<th scope="col" class="ps-3" th:text="#{article.management_name}"></th>
-						<th scope="col" th:text="#{article.name}"></th>
-						<th scope="col" th:text="#{article.author}"></th>
-						<th scope="col" th:text="#{article.visibility}"></th>
-						<th scope="col" th:text="#{article.update_time}"></th>
-						<th scope="col" class="pe-3" th:text="#{article.action}"></th>
+		<div class="table-responsive article-management-list" id="articleList" hidden>
+			<table class="table table-hover align-middle mb-0 article-management-table" role="table">
+				<thead class="table-light" role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader" class="ps-3" th:text="#{article.management_name}"></th>
+						<th scope="col" role="columnheader" th:text="#{article.name}"></th>
+						<th scope="col" role="columnheader" th:text="#{article.author}"></th>
+						<th scope="col" role="columnheader" th:text="#{article.visibility}"></th>
+						<th scope="col" role="columnheader" th:text="#{article.update_time}"></th>
+						<th scope="col" role="columnheader" class="pe-3" th:text="#{article.action}"></th>
 					</tr>
 				</thead>
-				<tbody id="articleTableBody"></tbody>
+				<tbody id="articleTableBody" role="rowgroup"></tbody>
 			</table>
 		</div>
 	</section>
 
 	<template id="articleRow">
-		<tr>
-			<th scope="row" class="ps-3 text-break fw-normal" data-field="name"></th>
-			<td class="text-break" data-field="title"></td>
-			<td class="text-break" data-field="author"></td>
-			<td><span class="text-nowrap small" data-field="visibility"></span></td>
-			<td class="text-nowrap text-body-secondary"><time data-field="date"></time></td>
-			<td class="pe-3">
-				<div class="d-inline-flex gap-2">
+		<tr role="row">
+			<th scope="row" role="rowheader" class="ps-3 fw-normal">
+				<span class="article-management-label" aria-hidden="true" th:text="#{article.management_name}"></span>
+				<span class="text-break" data-field="name"></span>
+			</th>
+			<td role="cell">
+				<span class="article-management-label" aria-hidden="true" th:text="#{article.name}"></span>
+				<div class="text-break" data-field="title"></div>
+			</td>
+			<td role="cell">
+				<span class="article-management-label" aria-hidden="true" th:text="#{article.author}"></span>
+				<span class="text-break" data-field="author"></span>
+			</td>
+			<td role="cell">
+				<span class="article-management-label" aria-hidden="true" th:text="#{article.visibility}"></span>
+				<span class="text-nowrap small" data-field="visibility"></span>
+			</td>
+			<td role="cell">
+				<span class="article-management-label" aria-hidden="true" th:text="#{article.update_time}"></span>
+				<time class="article-management-date text-body-secondary" data-field="date"></time>
+			</td>
+			<td role="cell" class="pe-3">
+				<div class="d-inline-flex flex-wrap gap-2">
 					<a class="btn btn-sm btn-outline-secondary" data-action="view" th:text="#{article.view}"></a>
 					<a class="btn btn-sm btn-outline-primary" data-action="edit" th:text="#{article.edit}"></a>
 				</div>

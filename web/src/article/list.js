@@ -1,25 +1,20 @@
 const page = document.querySelector('[data-article-page]');
-const status = document.querySelector('[data-article-page-status]');
 
-if (page && status) {
+if (page) {
 	let pendingRequest;
 	let displayedUrl = location.pathname + location.search;
 
 	async function loadPage(url, addHistoryEntry) {
 		pendingRequest?.abort();
-		const request = new AbortController();
-		pendingRequest = request;
 		const pageUrl = url.pathname + url.search;
 
 		if (pageUrl === displayedUrl) {
-			page.removeAttribute('aria-busy');
-			status.textContent = '';
 			pendingRequest = undefined;
 			return;
 		}
 
-		page.setAttribute('aria-busy', 'true');
-		status.textContent = status.dataset.loading;
+		const request = new AbortController();
+		pendingRequest = request;
 
 		try {
 			const response = await fetch(url, {
@@ -36,18 +31,16 @@ if (page && status) {
 			if (addHistoryEntry) history.pushState(null, '', url);
 			page.replaceChildren(...nextPage.childNodes);
 			displayedUrl = pageUrl;
-			status.textContent = '';
 			if (addHistoryEntry) page.focus();
 		} catch {
 			if (request.signal.aborted) return;
 			if (addHistoryEntry) {
-				status.textContent = status.dataset.error;
+				location.assign(url);
 			} else {
 				location.reload();
 			}
 		} finally {
 			if (pendingRequest === request) {
-				page.removeAttribute('aria-busy');
 				pendingRequest = undefined;
 			}
 		}

@@ -5,6 +5,7 @@ import org.keroshi.keroshiblog.domain.Article;
 import org.keroshi.keroshiblog.domain.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -28,16 +29,15 @@ class ArticleRepositoryTest {
 		articleRepository.saveAll(List.of(
 				createArticle(author, "older", "2026-10-28T10:00:00Z", false),
 				createArticle(author, "draft", "2026-10-30T10:00:00Z", true),
-				createArticle(author, "newer", "2026-10-29T10:00:00Z", false)
+				createArticle(author, "newer", "2026-10-29T10:00:00Z", false),
+				createArticle(author, "same-time", "2026-10-29T10:00:00Z", false)
 		));
 
-		List<String> names = articleRepository
-				.findByHiddenFalseOrderByCreateTimeDesc()
-				.stream()
-				.map(Article::getName)
-				.toList();
-
-		assertEquals(List.of("newer", "older"), names);
+		var first = articleRepository.findByHiddenFalseOrderByCreateTimeDescIdDesc(PageRequest.of(0, 2));
+		var second = articleRepository.findByHiddenFalseOrderByCreateTimeDescIdDesc(PageRequest.of(1, 2));
+		assertEquals(3, first.getTotalElements());
+		assertEquals(List.of("same-time", "newer"), first.map(Article::getName).getContent());
+		assertEquals(List.of("older"), second.map(Article::getName).getContent());
 	}
 
 	private User createAuthor() {

@@ -3,6 +3,8 @@ package org.keroshi.keroshiblog.service;
 import org.keroshi.keroshiblog.domain.Article;
 import org.keroshi.keroshiblog.domain.User;
 import org.keroshi.keroshiblog.repository.ArticleRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -42,8 +44,8 @@ public class ArticleService {
 		return this.articleRepository.findAll();
 	}
 
-	public List<Article> getPublishedArticles() {
-		return articleRepository.findByHiddenFalseOrderByCreateTimeDesc();
+	public Page<Article> getPublishedArticles(Pageable pageable) {
+		return articleRepository.findByHiddenFalseOrderByCreateTimeDescIdDesc(pageable);
 	}
 
 	public List<Article> getArticlesByUserId(Long id) {

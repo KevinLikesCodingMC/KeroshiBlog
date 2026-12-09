@@ -17,8 +17,10 @@ import java.time.Instant;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -83,11 +85,58 @@ class ArticleManagementTest {
 
 		mockMvc.perform(get("/article/list").requestAttr("_csrf", csrf))
 				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("aria-current=\"page\">1</a>")))
 				.andExpect(content().string(published));
 		mockMvc.perform(get("/article/view/{id}", article.getId()).requestAttr("_csrf", csrf))
 				.andExpect(status().isOk())
 				.andExpect(content().string(published))
 				.andExpect(content().string(updated));
+	}
+
+	@Test
+	void publicListRendersPagesAndPreservesQueryParametersInFragmentLinks() throws Exception {
+		User author = createUser("paging-author", false);
+		for (int i = 1; i <= 14; i++) {
+			Article article = new Article();
+			article.setName("Paging article " + i);
+			article.setAuthor(author);
+			article.setHidden(false);
+			article.setCreateTime(Instant.ofEpochSecond(i));
+			article.setUpdateTime(article.getCreateTime());
+			articleService.saveArticle(article);
+		}
+
+		var csrf = new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "test-token");
+		mockMvc.perform(get("/article/list").queryParam("size", "1").queryParam("lang", "en")
+						.queryParam("tag", "C++", "a&b").requestAttr("_csrf", csrf))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("<title>Article List</title>")))
+				.andExpect(content().string(containsString("aria-current=\"page\">1</a>")))
+				.andExpect(content().string(containsString(">Paging article 14</a>")))
+				.andExpect(content().string(not(containsString(">Paging article 13</a>"))))
+				.andExpect(content().string(not(containsString("rel=\"prev\""))))
+				.andExpect(content().string(not(containsString("&amp;page=6\""))))
+				.andExpect(content().string(containsString("href=\"?size=1&amp;lang=en&amp;tag=C%2B%2B&amp;tag=a%26b&amp;page=5\">6</a>")));
+
+		mockMvc.perform(get("/article/list").queryParam("page", "7").queryParam("size", "1")
+						.queryParam("lang", "en").header("X-Article-List-Fragment", "true"))
+				.andExpect(status().isOk())
+				.andExpect(header().stringValues("Vary", "X-Article-List-Fragment"))
+				.andExpect(content().string(not(containsString("<title>"))))
+				.andExpect(content().string(containsString("data-article-page")))
+				.andExpect(content().string(containsString("aria-current=\"page\">8</a>")))
+				.andExpect(content().string(containsString("href=\"?size=1&amp;lang=en&amp;page=2\">3</a>")))
+				.andExpect(content().string(containsString("href=\"?size=1&amp;lang=en&amp;page=12\">13</a>")))
+				.andExpect(content().string(not(containsString("&amp;page=1\""))))
+				.andExpect(content().string(not(containsString("&amp;page=13\""))))
+				.andExpect(content().string(containsString(">Paging article 7</a>")));
+
+		mockMvc.perform(get("/article/list").queryParam("page", "13").queryParam("size", "1")
+						.header("X-Article-List-Fragment", "true"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("aria-current=\"page\">14</a>")))
+				.andExpect(content().string(not(containsString("rel=\"next\""))))
+				.andExpect(content().string(containsString(">Paging article 1</a>")));
 	}
 
 	@Test

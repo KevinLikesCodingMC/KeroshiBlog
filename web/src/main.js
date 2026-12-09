@@ -10,6 +10,7 @@ import "./user/login.js";
 import "./user/logout.js";
 
 import "./article/manage.js";
+import "./article/list.js";
 import "./article/edit.js";
 import "./article/view.js";
 

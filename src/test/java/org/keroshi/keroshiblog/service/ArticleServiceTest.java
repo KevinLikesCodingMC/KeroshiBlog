@@ -3,6 +3,8 @@ package org.keroshi.keroshiblog.service;
 import org.junit.jupiter.api.Test;
 import org.keroshi.keroshiblog.domain.Article;
 import org.keroshi.keroshiblog.repository.ArticleRepository;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 
 import java.time.Instant;
 import java.util.List;
@@ -19,13 +21,14 @@ class ArticleServiceTest {
 		ArticleService service = new ArticleService(repository);
 		Article newer = articleAt("newer", "2026-10-30T10:00:00Z");
 		Article older = articleAt("older", "2026-10-29T10:00:00Z");
-		when(repository.findByHiddenFalseOrderByCreateTimeDesc())
-				.thenReturn(List.of(newer, older));
+		var request = PageRequest.of(0, 2);
+		var page = new PageImpl<>(List.of(newer, older), request, 3);
+		when(repository.findByHiddenFalseOrderByCreateTimeDescIdDesc(request)).thenReturn(page);
 
-		List<Article> result = service.getPublishedArticles();
+		var result = service.getPublishedArticles(request);
 
-		assertEquals(List.of(newer, older), result);
-		verify(repository).findByHiddenFalseOrderByCreateTimeDesc();
+		assertEquals(page, result);
+		verify(repository).findByHiddenFalseOrderByCreateTimeDescIdDesc(request);
 	}
 
 	private Article articleAt(String name, String createTime) {

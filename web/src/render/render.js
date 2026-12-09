@@ -6,7 +6,8 @@ import { TetrisRenderer } from "./tetris/render.js";
 
 marked.use(
 	markedKatex({
-		throwOnError: false
+		throwOnError: false,
+		nonStandard: true,
 	})
 );
 

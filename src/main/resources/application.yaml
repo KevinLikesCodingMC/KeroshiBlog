@@ -14,6 +14,9 @@ spring:
 
 server:
   port: 8080
+  servlet:
+    session:
+      timeout: 14d
 
 app:
   data-dir: ./data

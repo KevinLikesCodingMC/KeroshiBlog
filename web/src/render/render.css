@@ -1,0 +1,10 @@
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: .2em;
+}
+
+.katex-display > .katex {
+	width: max-content;
+	min-width: 100%;
+}

@@ -1,6 +1,7 @@
 import { marked } from "marked";
 import markedKatex from "marked-katex-extension";
 import "katex/dist/katex.min.css";
+import "./render.css";
 import { TetrisDecoder } from "./tetris/decoder.js";
 import { TetrisRenderer } from "./tetris/render.js";
 

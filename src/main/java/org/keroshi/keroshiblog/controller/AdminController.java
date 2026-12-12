@@ -17,6 +17,11 @@ public class AdminController {
 		return "admin/article-manage";
 	}
 
+	@GetMapping("/admin/invite/manage")
+	public String adminInviteManage() {
+		return "admin/invite-manage";
+	}
+
 	@RequestMapping("/admin/dashboard")
 	public String adminDashboard(Model model) {
 

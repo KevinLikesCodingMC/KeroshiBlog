@@ -1,13 +1,13 @@
 package org.keroshi.keroshiblog.service;
 
 import org.keroshi.keroshiblog.domain.InviteCode;
-import org.keroshi.keroshiblog.domain.User;
 import org.keroshi.keroshiblog.repository.InviteCodeRepository;
 import org.keroshi.keroshiblog.result.Result;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.util.List;
 
 @Service
 public class InviteCodeService {
@@ -23,6 +23,10 @@ public class InviteCodeService {
 
 	private static final SecureRandom RANDOM
 			= new SecureRandom();
+
+	public List<InviteCode> list() {
+		return inviteCodeRepository.findAllByOrderByCreateTimeDescCodeAsc();
+	}
 
 	public InviteCode generate() {
 		String code;
@@ -54,6 +58,10 @@ public class InviteCodeService {
 	}
 
 	public Result<InviteCode> use(String code) {
+		if (code == null || code.isBlank()) {
+			return Result.fail("INVITE_CODE_EMPTY");
+		}
+
 		var inviteCode = inviteCodeRepository.findById(code);
 		if (inviteCode.isEmpty()) {
 			return Result.fail("INVITE_CODE_NOT_EXIST");

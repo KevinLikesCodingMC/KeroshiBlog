@@ -2,7 +2,7 @@
 	<h2 class="h4" th:text="#{admin.admin}"></h2>
 
 	<ul class="nav flex-column mb-auto">
-		<li class="nav-item" th:if="${currentUser != null and currentUser.admin}">
+		<li class="nav-item">
 			<a class="nav-link" th:href="@{/admin/dashboard}"
 			   th:classappend="${activePage == 'dashboard'} ? 'active'"
 			   th:attr="aria-current=${activePage == 'dashboard'} ? 'page' : null"
@@ -13,6 +13,12 @@
 			   th:classappend="${activePage == 'articles'} ? 'active'"
 			   th:attr="aria-current=${activePage == 'articles'} ? 'page' : null"
 			   th:text="#{article.manage}">Manage Articles</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" th:href="@{/admin/invite/manage}"
+			   th:classappend="${activePage == 'invites'} ? 'active'"
+			   th:attr="aria-current=${activePage == 'invites'} ? 'page' : null"
+			   th:text="#{invite.manage}">Manage Invite Codes</a>
 		</li>
 	</ul>
 </aside>

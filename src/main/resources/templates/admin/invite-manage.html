@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh" th:lang="${#locale.language}">
+<head>
+	<th:block th:replace="~{fragments :: meta}"></th:block>
+	<th:block th:replace="~{fragments :: resources}"></th:block>
+	<title th:text="#{invite.manage}"></title>
+</head>
+<body>
+
+<div th:replace="~{fragments :: header-admin}"></div>
+
+<div class="container py-4">
+	<div class="d-flex flex-column flex-md-row">
+		<div th:replace="~{admin/sidebar :: admin-sidebar('invites')}"></div>
+
+		<main class="p-3 flex-grow-1 overflow-hidden" id="inviteManage" th:data-api-url="@{/admin/api/invites}">
+			<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+				<h1 class="h2 mb-0" id="inviteHeading" th:text="#{invite.manage}"></h1>
+				<button type="button" class="btn btn-primary" id="inviteGenerate" th:text="#{invite.generate}"></button>
+			</div>
+
+			<p class="text-body-secondary" id="inviteListStatus" role="status"
+			   th:text="#{invite.loading}" th:data-empty="#{invite.empty}"
+			   th:data-load-error="#{invite.load_error}" th:data-generate-error="#{invite.generate_error}"></p>
+
+			<div id="inviteList" hidden>
+				<div class="table-responsive border rounded" role="region" tabindex="0" aria-labelledby="inviteHeading">
+					<table class="table table-hover align-middle mb-0">
+						<thead class="table-light">
+						<tr>
+							<th scope="col" th:text="#{user.invite_code}"></th>
+							<th scope="col" th:text="#{invite.status}"></th>
+							<th scope="col" class="text-nowrap" th:text="#{invite.create_time}"></th>
+							<th scope="col" class="text-nowrap" th:text="#{invite.used_time}"></th>
+							<th scope="col" th:text="#{invite.used_by}"></th>
+						</tr>
+						</thead>
+						<tbody id="inviteTableBody"></tbody>
+					</table>
+				</div>
+				<div role="status" class="small text-body-secondary" id="inviteCopyStatus"
+				     th:data-copy-failed="#{invite.copy_failed}"></div>
+			</div>
+
+			<template id="inviteRow">
+				<tr>
+					<th scope="row">
+						<div class="d-flex flex-wrap align-items-center gap-2">
+							<code class="text-nowrap user-select-all"></code>
+							<button type="button" class="btn btn-sm btn-outline-secondary"
+							        data-copy-invite th:text="#{invite.copy}"></button>
+						</div>
+					</th>
+					<td>
+						<span class="badge text-bg-secondary" data-used th:text="#{invite.used}"></span>
+						<span class="badge text-bg-success" data-unused th:text="#{invite.unused}"></span>
+					</td>
+					<td class="text-nowrap"><time data-field="createTime">—</time></td>
+					<td class="text-nowrap"><time data-field="usedTime">—</time></td>
+					<td class="text-break" data-field="usedBy"></td>
+				</tr>
+			</template>
+		</main>
+	</div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

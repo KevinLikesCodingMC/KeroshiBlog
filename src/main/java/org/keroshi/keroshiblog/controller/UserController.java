@@ -5,18 +5,23 @@ import org.keroshi.keroshiblog.dto.LoginRequest;
 import org.keroshi.keroshiblog.dto.RegisterRequest;
 import org.keroshi.keroshiblog.result.Result;
 import org.keroshi.keroshiblog.service.UserService;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.Locale;
+
 @Controller
 public class UserController {
 	private final UserService userService;
+	private final MessageSource messageSource;
 
-	public UserController(UserService userService) {
+	public UserController(UserService userService, MessageSource messageSource) {
 		this.userService = userService;
+		this.messageSource = messageSource;
 	}
 
 	@RequestMapping("/register")
@@ -31,8 +36,9 @@ public class UserController {
 
 	@ResponseBody
 	@PostMapping("/api/register")
-	public Result<Void> registerApi(
-			@RequestBody RegisterRequest request
+	public AuthResponse registerApi(
+			@RequestBody RegisterRequest request,
+			Locale locale
 	) {
 		var result = userService.register(
 				request.username(),
@@ -40,12 +46,7 @@ public class UserController {
 				request.inviteCode()
 		);
 
-		if (result.success()) {
-			return Result.ok();
-		}
-		else {
-			return Result.fail(result.code());
-		}
+		return authResponse(result, locale);
 	}
 
 	@RequestMapping("/login")
@@ -60,13 +61,14 @@ public class UserController {
 
 	@ResponseBody
 	@PostMapping("/api/login")
-	public Result<Void> loginApi(
+	public AuthResponse loginApi(
 			@RequestBody LoginRequest request,
-			HttpSession session
+			HttpSession session,
+			Locale locale
 	) {
 
 		if (session.getAttribute("userId") != null) {
-			return Result.fail("ALREADY_LOGIN");
+			return authResponse(Result.fail("ALREADY_LOGIN"), locale);
 		}
 
 		var result = userService.login(
@@ -76,11 +78,8 @@ public class UserController {
 
 		if (result.success()) {
 			session.setAttribute("userId", result.data().getId());
-			return Result.ok();
 		}
-		else {
-			return Result.fail(result.code());
-		}
+		return authResponse(result, locale);
 	}
 
 	@ResponseBody
@@ -90,5 +89,20 @@ public class UserController {
 	) {
 		session.invalidate();
 		return Result.ok();
+	}
+
+	private AuthResponse authResponse(Result<?> result, Locale locale) {
+		if (result.success()) {
+			return new AuthResponse(true, result.code(), null, null);
+		}
+
+		String key = "user.error." + result.code().toLowerCase(Locale.ROOT);
+		String fallback = messageSource.getMessage("user.error.generic", null, locale);
+		String message = messageSource.getMessage(key, null, fallback, locale);
+		return new AuthResponse(false, result.code(), null, message);
+	}
+
+	public record AuthResponse(boolean success, String code, Void data, String message) {
+
 	}
 }

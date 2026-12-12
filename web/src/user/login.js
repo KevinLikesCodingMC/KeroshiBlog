@@ -1,3 +1,5 @@
+import { submitAuthForm } from "./auth.js";
+
 const link = document.getElementById("loginLink");
 
 if (link) {
@@ -15,37 +17,15 @@ if (form) {
 		e.preventDefault();
 
 		const errorMessage = document.getElementById("errorMessage");
-		errorMessage.classList.add("d-none");
-
 		const username = document.getElementById("usernameInput").value;
 		const password = document.getElementById("passwordInput").value;
 
-		const csrfToken = document.querySelector('meta[name="_csrf"]').content;
-		const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+		const success = await submitAuthForm("/api/login", { username, password }, errorMessage);
 
-		const response = await fetch("/api/login", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				[csrfHeader]: csrfToken,
-			},
-			body: JSON.stringify({
-				username,
-				password,
-			}),
-		});
-
-		const result = await response.json();
-
-		if (result.success) {
+		if (success) {
 			const redirect =
 				new URLSearchParams(window.location.search).get("redirect");
 			window.location.href = redirect || "/";
-		}
-		else {
-			const errorMessage = document.getElementById("errorMessage");
-			errorMessage.classList.remove("d-none");
-			errorMessage.innerHTML = result.code;
 		}
 	});
 

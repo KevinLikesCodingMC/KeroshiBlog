@@ -36,3 +36,9 @@ dependencies {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.bootJar {
+	from("LICENSE") {
+		into("META-INF")
+	}
+}

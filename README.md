@@ -1,15 +1,24 @@
 # Keroshi Blog
 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0--SNAPSHOT4-orange.svg?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.0-green.svg?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/KevinLikesCodingMC/KeroshiBlog?style=for-the-badge&logo=github&color=yellow)
 
 ![Java](https://img.shields.io/badge/Java_25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Springboot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Spring](https://img.shields.io/badge/Spring_7-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
-![Nodejs](https://img.shields.io/badge/NODE.JS_22-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![npm](https://img.shields.io/badge/npm_10-CB3837?style=for-the-badge&logo=npm&logoColor=white)
-![Vite](https://img.shields.io/badge/vite_8-9135FF?style=for-the-badge&logo=vite&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
+Keroshi Blog 是一个可自行部署的 Markdown 博客。
 
+## 功能
+
+- 使用 CodeMirror 编辑 Markdown，支持 KaTeX 公式渲染。
+- 支持简体中文和英文界面，可用 CSS 自定义站点样式。
+
+## 快速开始
+
+准备 Java 25，打开 [GitHub Releases](https://github.com/KevinLikesCodingMC/KeroshiBlog/releases)，下载编译好的 `keroshiblog-<version>.jar`。
+
+在下载目录运行以下类似命令：
+
+```bash
+java -jar keroshiblog-1.0.0.jar
+```

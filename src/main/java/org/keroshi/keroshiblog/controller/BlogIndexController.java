@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class BlogIndexController {
 
-    @RequestMapping("/")
-    String index() {
-        return "blog/index";
-    }
+	@RequestMapping("/")
+	String index() {
+		return "blog/index";
+	}
 }

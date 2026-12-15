@@ -2,12 +2,12 @@
 
 .keroshi-main-navbar {
 	@extend .navbar, .sm\:navbar-expand;
-	--bs-navbar-bg: var(--bs-bg-2);
+	--bs-navbar-bg: rgba(227, 242, 253, 0.500);
 }
 
 .keroshi-admin-navbar {
 	@extend .navbar, .sm\:navbar-expand;
-	--bs-navbar-bg: var(--bs-bg-3);
+	--bs-navbar-bg: rgba(227, 255, 242, 0.500);
 }
 
 .keroshi-navbar-container {
@@ -40,22 +40,6 @@
 
 .keroshi-navbar-option {
 	@extend .menu-item;
-}
-
-.btn-primary {
-	@extend .btn-solid, .theme-primary;
-}
-
-.btn-outline-primary {
-	@extend .btn-outline, .theme-primary;
-}
-
-.btn-outline-secondary {
-	@extend .btn-outline, .theme-secondary;
-}
-
-.form-select {
-	@extend .form-control;
 }
 
 .keroshi-navbar-primary {

@@ -1,6 +1,6 @@
 import Collapse from 'bootstrap6/js/dist/collapse.js';
 import Menu from 'bootstrap6/js/dist/menu.js';
-import './navbar.scss';
+import './theme.scss';
 import { applyClasses } from '../applyClasses.js';
 
 window.bootstrap = { Collapse, Menu };

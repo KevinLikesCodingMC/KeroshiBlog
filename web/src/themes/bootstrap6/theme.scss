@@ -1,0 +1,61 @@
+@use "./navbar";
+
+.btn-primary {
+	@extend .btn-solid, .theme-primary;
+}
+
+.btn-outline-primary {
+	@extend .btn-outline, .theme-primary;
+}
+
+.btn-outline-secondary {
+	@extend .btn-outline, .theme-secondary;
+}
+
+.form-select {
+	@extend .form-control;
+}
+
+// Shared templates place labels after their inputs. Bootstrap 6 checks the opposite order.
+.form-floating > .form-control:is(:focus, :not(:placeholder-shown), :autofill) + label {
+	transform: var(--bs-form-floating-label-transform);
+}
+
+.alert-primary {
+	@extend .theme-primary;
+	margin-bottom: 1rem;
+}
+
+.flex-md-row {
+	@extend .md\:flex-row;
+}
+
+.col-md-6 {
+	@extend .md\:col-6;
+}
+
+.col-xl-3 {
+	@extend .xl\:col-3;
+}
+
+.text-muted,
+.text-body-secondary {
+	color: var(--bs-fg-2);
+}
+
+.bg-body-tertiary,
+.table-light {
+	@extend .bg-2;
+}
+
+.text-bg-secondary {
+	@extend .theme-secondary;
+}
+
+.text-bg-success {
+	@extend .theme-success;
+}
+
+.article-management-list {
+	--bs-secondary-color: var(--bs-fg-2);
+}

@@ -10,6 +10,7 @@ export default defineConfig({
 				app: './src/main.js',
 				bootstrap5: './src/themes/bootstrap5/index.js',
 				bootstrap6: './src/themes/bootstrap6/index.js',
+				bluearchive: './src/themes/bluearchive/index.js',
 			},
 			output: {
 				entryFileNames: chunk => chunk.name === 'app' ? 'app.js' : 'themes/[name].js',

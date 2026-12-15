@@ -1,0 +1,110 @@
+@use "../bootstrap5/navbar";
+
+// Palette inspired by https://github.com/Tommhy0/ba-frontend-style
+:root {
+	--ba-navy: #2d4c72;
+	--ba-sky: #72daff;
+	--ba-yellow: #ffd340;
+	--bs-body-color: #2d4664;
+	--bs-body-bg: #fff;
+	--bs-link-color-rgb: 23, 102, 159;
+	--bs-body-font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+body {
+	min-height: 100vh;
+	background:
+		linear-gradient(116deg, transparent 73%, #ffffff66 73% 78%, transparent 78%),
+		linear-gradient(33deg, #fff0 65%, #ffffff80 65% 78%, #fff0 78%),
+		linear-gradient(155deg, #bdeaff, #f5fbff 55%, #dcf3ff);
+	background-attachment: fixed;
+}
+
+.keroshi-main-navbar,
+.keroshi-admin-navbar {
+	background: #fffffff5;
+	border-bottom: 3px solid var(--ba-sky);
+	box-shadow: 0 4px 14px #2d4c721c;
+}
+
+.keroshi-admin-navbar {
+	border-color: var(--ba-yellow);
+}
+
+.keroshi-navbar-brand {
+	padding: .35rem 2rem .35rem .85rem;
+	background: linear-gradient(110deg, var(--ba-navy) calc(100% - 20px), var(--ba-yellow) calc(100% - 20px) calc(100% - 14px), transparent calc(100% - 14px));
+	color: white;
+	font-style: italic;
+	font-weight: 800;
+	letter-spacing: -.04em;
+}
+
+.keroshi-navbar-brand:is(:hover, :focus) {
+	color: var(--ba-sky);
+}
+
+.keroshi-navbar-link,
+.keroshi-navbar-option,
+.article-list-card .card-title a {
+	color: var(--ba-navy);
+	font-weight: 650;
+}
+
+.keroshi-navbar-link:hover,
+.keroshi-navbar-option:hover {
+	background: #eaf4ff;
+	border-radius: .4rem;
+}
+
+main > h1 {
+	color: var(--ba-navy);
+	font-weight: 800;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main > h1::before {
+	content: "";
+	display: inline-block;
+	width: .23em;
+	height: .87em;
+	margin-inline: .16em .55em;
+	transform: skew(-14deg);
+	background: var(--ba-sky);
+	box-shadow: .3em 0 var(--ba-yellow);
+}
+
+.article-list-card {
+	--bs-card-spacer-x: 1.5rem;
+	--bs-card-spacer-y: 1.25rem;
+	--bs-card-border-color: #d4e2eb;
+	border-inline-start: .4rem solid var(--ba-sky);
+	background: linear-gradient(112deg, white 76%, #f4faff 76% 90%, #eaf6ff 90%);
+}
+
+.article-list-card:hover {
+	border-inline-start-color: var(--ba-yellow);
+}
+
+.btn-primary,
+.pagination .active {
+	--bs-btn-bg: var(--ba-sky);
+	--bs-btn-color: var(--ba-navy);
+	--bs-btn-border-color: transparent;
+	--bs-btn-hover-bg: #94e4ff;
+	--bs-btn-hover-color: var(--ba-navy);
+	--bs-btn-hover-border-color: var(--ba-sky);
+	--bs-pagination-active-bg: var(--ba-sky);
+	--bs-pagination-active-color: var(--ba-navy);
+	--bs-pagination-active-border-color: var(--ba-sky);
+	font-weight: 700;
+}
+
+.btn-primary {
+	box-shadow: 0 3px 0 #419dc6;
+}
+
+.btn-primary:active {
+	transform: translateY(2px);
+	box-shadow: none;
+}

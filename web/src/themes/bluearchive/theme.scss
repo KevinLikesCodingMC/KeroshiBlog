@@ -22,7 +22,10 @@ body {
 
 .keroshi-main-navbar,
 .keroshi-admin-navbar {
-	background: #fffffff5;
+	background:
+		linear-gradient(120deg, transparent 72%, #dff6ff99 72% 76%, transparent 76%),
+		linear-gradient(50deg, transparent 80%, #eaf4ff 80% 88%, transparent 88%),
+		#fffffff5;
 	border-bottom: 3px solid var(--ba-sky);
 	box-shadow: 0 4px 14px #2d4c721c;
 }
@@ -32,16 +35,40 @@ body {
 }
 
 .keroshi-navbar-brand {
-	padding: .35rem 2rem .35rem .85rem;
-	background: linear-gradient(110deg, var(--ba-navy) calc(100% - 20px), var(--ba-yellow) calc(100% - 20px) calc(100% - 14px), transparent calc(100% - 14px));
-	color: white;
-	font-style: italic;
-	font-weight: 800;
-	letter-spacing: -.04em;
+	margin-block: -.5rem;
+	padding: 1rem clamp(.75rem, 2vw, 1.5rem);
+	margin-inline-start: calc(-.5 * var(--bs-gutter-x));
+	background: #f4f7fa;
+	box-shadow: 3px 0 4px #3968884d;
+	color: #466397;
+	font-family: var(--bs-font-sans-serif);
+    font-weight: 500;
+    line-height: 1.2;
+	letter-spacing: -.035em;
+	-webkit-text-stroke: .035em;
 }
 
 .keroshi-navbar-brand:is(:hover, :focus) {
-	color: var(--ba-sky);
+	color: #315181;
+	background: #eaf4ff;
+}
+
+.keroshi-navbar-menu {
+	--bs-dropdown-padding-x: .35rem;
+	--bs-dropdown-border-color: #c6e3f3;
+	--bs-dropdown-link-active-bg: var(--ba-sky);
+	--bs-dropdown-link-active-color: var(--ba-navy);
+	box-shadow: 0 6px 18px #24557724;
+}
+
+.keroshi-navbar-option[aria-pressed="true"] {
+	background: var(--ba-sky);
+	border-radius: .35rem;
+}
+
+.keroshi-navbar-toggle {
+	border-color: #b5deef;
+	background: #eaf4ff;
 }
 
 .keroshi-navbar-link,
@@ -75,15 +102,39 @@ main > h1::before {
 }
 
 .article-list-card {
-	--bs-card-spacer-x: 1.5rem;
+	--bs-card-spacer-x: clamp(1.25rem, 4vw, 2rem);
 	--bs-card-spacer-y: 1.25rem;
 	--bs-card-border-color: #d4e2eb;
-	border-inline-start: .4rem solid var(--ba-sky);
-	background: linear-gradient(112deg, white 76%, #f4faff 76% 90%, #eaf6ff 90%);
+	--card-accent: var(--ba-sky);
+	overflow-wrap: anywhere;
+	overflow: hidden;
+	background:
+		linear-gradient(100deg, var(--card-accent) .45rem, transparent .45rem),
+		linear-gradient(45deg, #d9f3ff 1rem, transparent 1rem),
+		linear-gradient(90deg, white 62%, transparent),
+		linear-gradient(55deg, transparent 85%, #dcf4ff88 85% 94%, transparent 94%),
+		linear-gradient(120deg, white 78%, #eaf7ff 78% 90%, white 90%);
 }
 
-.article-list-card:hover {
-	border-inline-start-color: var(--ba-yellow);
+.article-list-card .card-body {
+	padding-inline-end: 3rem;
+}
+
+.article-list-card::after {
+	content: "";
+	position: absolute;
+	inset: 50% 1.3rem auto auto;
+	width: .7rem;
+	height: .7rem;
+	border: solid #488cb4;
+	border-width: 2px 2px 0 0;
+	transform: translateY(-50%) rotate(45deg);
+	pointer-events: none;
+}
+
+.article-list-card:is(:hover, :focus-within) {
+	--card-accent: var(--ba-yellow);
+	border-color: #62c9ed;
 }
 
 .btn-primary,
@@ -102,9 +153,51 @@ main > h1::before {
 
 .btn-primary {
 	box-shadow: 0 3px 0 #419dc6;
+	--bs-btn-active-bg: #56caf4;
+	--bs-btn-active-color: var(--ba-navy);
+	--bs-btn-active-border-color: #419dc6;
+	--bs-btn-disabled-bg: #e1eaf2;
+	--bs-btn-disabled-color: #51667a;
+	--bs-btn-disabled-border-color: transparent;
 }
 
-.btn-primary:active {
-	transform: translateY(2px);
-	box-shadow: none;
+.btn-outline-primary,
+.btn-outline-secondary {
+	--bs-btn-bg: white;
+	--bs-btn-color: var(--ba-navy);
+	--bs-btn-border-color: #a5cbe1;
+	--bs-btn-hover-bg: #eaf4ff;
+	--bs-btn-hover-color: var(--ba-navy);
+	--bs-btn-active-bg: var(--ba-sky);
+	--bs-btn-active-color: var(--ba-navy);
+}
+
+.form-control:focus,
+.form-select:focus {
+	border-color: #289fce;
+	box-shadow: 0 0 0 .2rem #72daff54;
+}
+
+.pagination {
+	--bs-pagination-color: var(--ba-navy);
+	--bs-pagination-border-color: #cbe1ef;
+	--bs-pagination-hover-bg: #eaf4ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.keroshi-navbar-link,
+	.btn {
+		transition: background-color 167ms ease, transform 167ms ease;
+	}
+
+	.keroshi-navbar-link:active,
+	.btn:active {
+		transform: scale(.95);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.article-list-card:hover {
+		transform: none;
+	}
 }

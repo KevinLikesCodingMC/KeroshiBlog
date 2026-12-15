@@ -1,5 +1,6 @@
 package org.keroshi.keroshiblog.controller;
 
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.keroshi.keroshiblog.domain.Article;
@@ -40,6 +41,19 @@ class PublicArticleListTest {
 	@BeforeEach
 	void setUp() {
 		mockMvc = webAppContextSetup(context).build();
+	}
+
+	@Test
+	void themeCookieSelectsMatchingAssetsAndFallsBackForUnknownThemes() throws Exception {
+		var csrf = new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "test-token");
+		for (String value : new String[]{"bootstrap5", "bootstrap6", "bluearchive", "unknown"}) {
+			String theme = value.equals("unknown") ? "bootstrap5" : value;
+			mockMvc.perform(get("/article/list").requestAttr("_csrf", csrf).cookie(new Cookie("theme", value)))
+					.andExpect(status().isOk())
+					.andExpect(content().string(containsString("/dist/themes/" + theme + ".css")))
+					.andExpect(content().string(containsString("/dist/themes/" + theme + ".js")))
+					.andExpect(content().string(containsString("aria-pressed=\"true\"")));
+		}
 	}
 
 	@Test

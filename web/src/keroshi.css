@@ -69,3 +69,7 @@
 		white-space: normal;
 	}
 }
+
+#theme-menu [aria-pressed="true"]::after {
+	content: " ✓";
+}

@@ -15,10 +15,10 @@
 	</th:block>
 
 	<th:block th:fragment="resources">
-		<link rel="stylesheet" th:href="@{/dist/themes/bootstrap5.css}">
+		<link rel="stylesheet" th:href="@{/dist/themes/{id}.css(id=${currentTheme.id})}">
 		<link rel="stylesheet" th:href="@{/dist/app.css}">
 		<link rel="stylesheet" th:href="@{/assets/custom.css}">
-		<script type="module" th:src="@{/dist/themes/bootstrap5.js}"></script>
+		<script type="module" th:src="@{/dist/themes/{id}.js(id=${currentTheme.id})}"></script>
 		<script type="module" th:src="@{/dist/app.js}"></script>
 	</th:block>
 
@@ -29,6 +29,18 @@
 <time th:fragment="article-time(timestamp)"
       th:datetime="${timestamp}"
       th:text="${#temporals.format(timestamp, 'yyyy-MM-dd HH:mm', 'Asia/Shanghai')}"></time>
+
+<li th:fragment="theme-menu" class="keroshi-navbar-item keroshi-navbar-dropdown">
+	<button type="button" class="keroshi-navbar-link keroshi-navbar-menu-toggle"
+	        data-bs-toggle="dropdown" aria-expanded="false" th:text="#{setting.theme}"></button>
+	<ul class="keroshi-navbar-menu" id="theme-menu">
+		<li th:each="theme : ${themes}">
+			<button type="button" class="keroshi-navbar-option" th:value="${theme.id}"
+			        th:attr="aria-pressed=${theme == currentTheme}"
+			        th:text="${theme.name}"></button>
+		</li>
+	</ul>
+</li>
 
 <div th:fragment="header-admin">
 	<div th:replace="~{admin/navbar :: navbar-admin}"></div>

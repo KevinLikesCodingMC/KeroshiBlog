@@ -12,3 +12,11 @@ import "./article/edit.js";
 import "./article/view.js";
 
 import "./editor/codemirror.js";
+
+document.querySelectorAll('#theme-menu button').forEach(button => {
+	button.addEventListener('click', () => {
+		if (button.getAttribute('aria-pressed') === 'true') return;
+		document.cookie = `theme=${encodeURIComponent(button.value)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+		window.location.reload();
+	});
+});

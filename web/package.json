@@ -19,6 +19,7 @@
     "marked-katex-extension": "^5.1.12"
   },
   "devDependencies": {
+    "sass": "^1.109.0",
     "vite": "^8.1.0"
   }
 }

@@ -1,0 +1,68 @@
+@use "bootstrap/dist/css/bootstrap.css";
+
+.keroshi-main-navbar {
+	@extend .navbar, .navbar-expand-sm;
+	background-color: rgba(227, 242, 253, 0.500);
+}
+
+.keroshi-admin-navbar {
+	@extend .navbar, .navbar-expand-sm;
+	background-color: rgba(227, 255, 242, 0.500);
+}
+
+.keroshi-navbar-container {
+	@extend .container-fluid;
+}
+
+.keroshi-navbar-brand {
+	@extend .navbar-brand;
+}
+
+.keroshi-navbar-toggle {
+	@extend .navbar-toggler;
+}
+
+.keroshi-navbar-icon {
+	@extend .navbar-toggler-icon;
+}
+
+.keroshi-navbar-content {
+	@extend .navbar-collapse;
+
+	// Keep the mobile menu closed until Bootstrap initializes.
+	&:not(.collapsing):not(.show) {
+		display: none;
+	}
+}
+
+.keroshi-navbar-links {
+	@extend .navbar-nav;
+}
+
+.keroshi-navbar-primary {
+	@extend .me-auto, .mb-2, .mb-sm-0;
+}
+
+.keroshi-navbar-item {
+	@extend .nav-item;
+}
+
+.keroshi-navbar-link {
+	@extend .nav-link;
+}
+
+.keroshi-navbar-dropdown {
+	@extend .dropdown;
+}
+
+.keroshi-navbar-menu-toggle {
+	@extend .dropdown-toggle;
+}
+
+.keroshi-navbar-menu {
+	@extend .dropdown-menu;
+}
+
+.keroshi-navbar-option {
+	@extend .dropdown-item;
+}

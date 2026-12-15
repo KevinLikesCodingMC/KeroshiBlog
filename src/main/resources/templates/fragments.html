@@ -15,9 +15,11 @@
 	</th:block>
 
 	<th:block th:fragment="resources">
+		<link rel="stylesheet" th:href="@{/dist/themes/bootstrap5.css}">
 		<link rel="stylesheet" th:href="@{/dist/app.css}">
 		<link rel="stylesheet" th:href="@{/assets/custom.css}">
-		<script th:src="@{/dist/app.js}" defer></script>
+		<script type="module" th:src="@{/dist/themes/bootstrap5.js}"></script>
+		<script type="module" th:src="@{/dist/app.js}"></script>
 	</th:block>
 
 </head>

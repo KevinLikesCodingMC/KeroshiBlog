@@ -1,0 +1,81 @@
+@use "bootstrap6/dist/css/bootstrap.css";
+
+.keroshi-main-navbar {
+	@extend .navbar, .sm\:navbar-expand;
+	--bs-navbar-bg: var(--bs-bg-2);
+}
+
+.keroshi-admin-navbar {
+	@extend .navbar, .sm\:navbar-expand;
+	--bs-navbar-bg: var(--bs-bg-3);
+}
+
+.keroshi-navbar-container {
+	@extend .container-fluid;
+}
+
+.keroshi-navbar-brand {
+	@extend .navbar-brand;
+}
+
+.keroshi-navbar-toggle {
+	@extend .navbar-toggler, .btn, .btn-text;
+}
+
+.keroshi-navbar-icon {
+	@extend .navbar-toggler-icon;
+}
+
+.keroshi-navbar-links {
+	@extend .navbar-nav;
+}
+
+.keroshi-navbar-link {
+	@extend .nav-link;
+}
+
+.keroshi-navbar-menu {
+	@extend .menu;
+}
+
+.keroshi-navbar-option {
+	@extend .menu-item;
+}
+
+.btn-primary {
+	@extend .btn-solid, .theme-primary;
+}
+
+.btn-outline-primary {
+	@extend .btn-outline, .theme-primary;
+}
+
+.btn-outline-secondary {
+	@extend .btn-outline, .theme-secondary;
+}
+
+.form-select {
+	@extend .form-control;
+}
+
+.keroshi-navbar-primary {
+	margin-inline-end: auto;
+}
+
+.keroshi-navbar-content {
+	flex-basis: 100%;
+
+	&:not(.collapse) {
+		display: none;
+	}
+	overflow: visible;
+}
+
+@container (width >= 576px) {
+	.keroshi-navbar-content.collapse {
+		display: flex;
+		flex: 1;
+		block-size: auto;
+		align-items: center;
+	}
+}

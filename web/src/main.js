@@ -1,5 +1,3 @@
-import './themes/bootstrap5/index.js';
-
 import './keroshi.css';
 
 import "./user/register.js";

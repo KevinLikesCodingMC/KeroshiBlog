@@ -1,65 +1,22 @@
 @use "bootstrap6/dist/css/bootstrap.css";
 
-.keroshi-main-navbar {
-	@extend .navbar, .sm\:navbar-expand;
-	--bs-navbar-bg: rgba(227, 242, 253, 0.500);
+.navbar-nav {
+	--bs-nav-link-hover-bg: var(--bs-bg-2);
 }
 
-.keroshi-admin-navbar {
-	@extend .navbar, .sm\:navbar-expand;
-	--bs-navbar-bg: rgba(227, 255, 242, 0.500);
+.nav-link[data-bs-toggle="menu"]::after {
+	content: "";
+	width: .4rem;
+	height: .4rem;
+	border: solid currentColor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-.1rem) rotate(45deg);
 }
 
-.keroshi-navbar-container {
-	@extend .container-fluid;
+.navbar-expand > .container-fluid {
+	min-width: max-content;
 }
 
-.keroshi-navbar-brand {
-	@extend .navbar-brand;
-}
-
-.keroshi-navbar-toggle {
-	@extend .navbar-toggler, .btn, .btn-text;
-}
-
-.keroshi-navbar-icon {
-	@extend .navbar-toggler-icon;
-}
-
-.keroshi-navbar-links {
-	@extend .navbar-nav;
-}
-
-.keroshi-navbar-link {
-	@extend .nav-link;
-}
-
-.keroshi-navbar-menu {
-	@extend .menu;
-}
-
-.keroshi-navbar-option {
-	@extend .menu-item;
-}
-
-.keroshi-navbar-primary {
-	margin-inline-end: auto;
-}
-
-.keroshi-navbar-content {
-	flex-basis: 100%;
-
-	&:not(.collapse) {
-		display: none;
-	}
-	overflow: visible;
-}
-
-@container (width >= 576px) {
-	.keroshi-navbar-content.collapse {
-		display: flex;
-		flex: 1;
-		block-size: auto;
-		align-items: center;
-	}
+.navbar-text {
+	overflow-wrap: anywhere;
 }

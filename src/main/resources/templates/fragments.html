@@ -43,11 +43,11 @@
 </li>
 
 <div th:fragment="header-admin">
-	<div th:replace="~{admin/navbar :: navbar-admin}"></div>
+	<div th:replace="${currentTheme.id == 'bootstrap6'} ? ~{bootstrap6/navbar :: navbar(true)} : ~{admin/navbar :: navbar-admin}"></div>
 </div>
 
 <div th:fragment="header-blog">
-	<div th:replace="~{navbar :: navbar-blog}"></div>
+	<div th:replace="${currentTheme.id == 'bootstrap6'} ? ~{bootstrap6/navbar :: navbar(false)} : ~{navbar :: navbar-blog}"></div>
 </div>
 
 <div th:fragment="footer">

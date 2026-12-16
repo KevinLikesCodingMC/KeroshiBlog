@@ -1,17 +1,17 @@
-import Collapse from 'bootstrap6/js/dist/collapse.js';
-import Menu from 'bootstrap6/js/dist/menu.js';
+import 'bootstrap6/js/dist/drawer.js';
+import 'bootstrap6/js/dist/menu.js';
 import './theme.scss';
-import { applyClasses } from '../applyClasses.js';
 
-window.bootstrap = { Collapse, Menu };
+const navbar = document.querySelector('nav.navbar');
+if (navbar) {
+	const row = navbar.querySelector('.container-fluid');
 
-applyClasses({
-	'keroshi-navbar-content': 'collapse',
-	'keroshi-navbar-links': 'navbar-nav',
-	'keroshi-navbar-menu': 'menu',
-	'keroshi-navbar-option': 'menu-item',
-});
+	function fitNavbar() {
+		// Measure the full row even when the drawer is closed.
+		navbar.classList.add('navbar-expand');
+		navbar.classList.toggle('navbar-expand', row.offsetWidth <= navbar.clientWidth);
+	}
 
-for (const toggle of document.querySelectorAll('.keroshi-navbar-menu-toggle')) {
-	toggle.dataset.bsToggle = 'menu';
+	new ResizeObserver(fitNavbar).observe(navbar);
+	document.fonts.ready.then(fitNavbar);
 }

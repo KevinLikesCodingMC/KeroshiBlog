@@ -75,3 +75,29 @@
 .text-info {
 	@extend .fg-info;
 }
+
+main:has(> [data-article-page]) {
+	max-width: 56rem;
+	padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+main:has(> [data-article-page]) > h1 {
+	font-size: clamp(1.75rem, 4vw, 2.25rem);
+	font-weight: 650;
+	letter-spacing: -.025em;
+}
+
+.article-list-card {
+	--bs-card-spacer-x: clamp(1.25rem, 4vw, 2rem);
+	--bs-card-spacer-y: 1.5rem;
+	--article-card-hover-border: var(--bs-primary-fg);
+	overflow-wrap: anywhere;
+}
+
+.article-list-card .card-title a {
+	color: var(--bs-fg-body);
+}
+
+.article-list-card:is(:hover, :focus-within) .card-title a {
+	color: var(--bs-primary-fg);
+}

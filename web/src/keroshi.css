@@ -3,7 +3,7 @@
 }
 
 .article-list-card:hover {
-	border-color: rgba(13, 110, 253, 0.35);
+	border-color: var(--article-card-hover-border, rgba(13, 110, 253, 0.35));
 	transform: translateY(-2px);
 }
 

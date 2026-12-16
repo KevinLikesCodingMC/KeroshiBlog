@@ -59,3 +59,19 @@
 .article-management-list {
 	--bs-secondary-color: var(--bs-fg-2);
 }
+
+.text-secondary {
+	@extend .fg-2;
+}
+
+.text-success {
+	@extend .fg-success;
+}
+
+.text-danger {
+	@extend .fg-danger;
+}
+
+.text-info {
+	@extend .fg-info;
+}

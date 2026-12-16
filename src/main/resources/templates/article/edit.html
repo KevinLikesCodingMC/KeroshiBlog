@@ -46,10 +46,12 @@
 		<div id="contentEditor"></div><br>
 
 		<h2 class="h4 mb-3 fw-normal" th:text="#{article.article_status}"></h2>
-		<div class="form-check form-switch">
-			<input class="form-check-input" type="checkbox" id="isHidden"
+		<div th:with="v6=${currentTheme.id == 'bootstrap6'}" th:class="${v6} ? 'form-field' : 'form-check form-switch'">
+			<div class="switch" th:remove="${v6} ? 'none' : 'tag'">
+				<input role="switch" th:class="${v6} ? null : 'form-check-input'" type="checkbox" id="isHidden"
 				   th:checked="${article.hidden}"
 				   th:disabled="${!admin}">
+			</div>
 
 			<label class="form-check-label" for="isHidden"
 				   th:text="#{article.article_hidden}"></label>

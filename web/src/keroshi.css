@@ -73,3 +73,8 @@
 #theme-menu [aria-pressed="true"]::after {
 	content: " ✓";
 }
+
+#contentEditor .mdxeditor-contenteditable-wrapper > [contenteditable],
+#contentEditor .mdxeditor-source-editor > .cm-editor {
+	min-height: 20rem;
+}

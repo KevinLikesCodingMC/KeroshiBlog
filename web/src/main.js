@@ -13,8 +13,9 @@ import "./article/view.js";
 
 import "./editor/codemirror.js";
 
-if (document.getElementById("mdxEditor")) {
-	import("./editor/mdxeditor.jsx");
+const toolEditor = document.getElementById("mdxEditor");
+if (toolEditor) {
+	import("./editor/mdxeditor.jsx").then(({ mountMarkdownEditor }) => mountMarkdownEditor(toolEditor));
 }
 
 document.querySelectorAll('#theme-menu button').forEach(button => {

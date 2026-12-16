@@ -13,11 +13,6 @@
 		th:text="${article.title}"
 		hidden
 ></textarea>
-<textarea
-		id="contentInput"
-		th:text="${article.content}"
-		hidden
-></textarea>
 
 <div th:replace="~{fragments :: header-blog}"></div>
 
@@ -43,7 +38,9 @@
 		<label class="h4 mb-3 fw-normal"
 		       th:text="#{article.article_content}"
 		></label>
-		<div id="contentEditor"></div><br>
+		<div id="contentEditor" class="border rounded"></div>
+		<textarea id="contentInput" class="form-control" rows="16" hidden
+		          th:text="${article.content}"></textarea><br>
 
 		<h2 class="h4 mb-3 fw-normal" th:text="#{article.article_status}"></h2>
 		<div th:with="v6=${currentTheme.id == 'bootstrap6'}" th:class="${v6} ? 'form-field' : 'form-check form-switch'">

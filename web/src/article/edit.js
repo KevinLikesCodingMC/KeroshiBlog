@@ -37,7 +37,9 @@ if (form) {
 	});
 
 	const title = document.getElementById("titleInput").value;
-	const content = document.getElementById("contentInput").value;
+	const contentInput = document.getElementById("contentInput");
+	const originalContent = contentInput.value;
+	let normalizedContent = originalContent;
 
 	const titleEditor = new EditorView({
 		state: EditorState.create({
@@ -47,20 +49,35 @@ if (form) {
 		parent: document.getElementById("titleEditor")
 	});
 
-	const contentEditor = new EditorView({
-		state: EditorState.create({
-			doc: content,
-			extensions: [basicSetup, trackDocChange]
-		}),
-		parent: document.getElementById("contentEditor")
-	});
+	const contentEditor = document.getElementById("contentEditor");
+
+	function updateContent(markdown, initialNormalize) {
+		// Keep the original Markdown when opening an article or undoing all edits.
+		if (initialNormalize) {
+			normalizedContent = markdown;
+			return;
+		}
+		contentInput.value = markdown === normalizedContent ? originalContent : markdown;
+		markUnsaved();
+	}
+
+	function useSourceEditor(error) {
+		console.error(error);
+		contentEditor.hidden = true;
+		contentInput.hidden = false;
+		contentInput.addEventListener("input", markUnsaved);
+	}
+
+	import("../editor/mdxeditor.jsx").then(({ mountMarkdownEditor }) => {
+		mountMarkdownEditor(contentEditor, originalContent, updateContent, useSourceEditor);
+	}).catch(useSourceEditor);
 
 	function articlePayload() {
 		return JSON.stringify({
 			id: document.body.dataset.id,
 			name: nameInput.value,
 			title: titleEditor.state.doc.toString(),
-			content: contentEditor.state.doc.toString(),
+			content: contentInput.value,
 			hidden: isHiddenInput.checked
 		});
 	}

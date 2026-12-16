@@ -137,14 +137,7 @@ main > h1::before {
 	border-color: #62c9ed;
 }
 
-.btn-primary,
 .pagination .active {
-	--bs-btn-bg: var(--ba-sky);
-	--bs-btn-color: var(--ba-navy);
-	--bs-btn-border-color: transparent;
-	--bs-btn-hover-bg: #94e4ff;
-	--bs-btn-hover-color: var(--ba-navy);
-	--bs-btn-hover-border-color: var(--ba-sky);
 	--bs-pagination-active-bg: var(--ba-sky);
 	--bs-pagination-active-color: var(--ba-navy);
 	--bs-pagination-active-border-color: var(--ba-sky);
@@ -152,13 +145,52 @@ main > h1::before {
 }
 
 .btn-primary {
-	box-shadow: 0 3px 0 #419dc6;
-	--bs-btn-active-bg: #56caf4;
+	--bs-btn-color: var(--ba-navy);
+	--bs-btn-hover-color: var(--ba-navy);
 	--bs-btn-active-color: var(--ba-navy);
-	--bs-btn-active-border-color: #419dc6;
-	--bs-btn-disabled-bg: #e1eaf2;
 	--bs-btn-disabled-color: #51667a;
+	--bs-btn-bg: transparent;
+	--bs-btn-hover-bg: transparent;
+	--bs-btn-active-bg: transparent;
+	--bs-btn-disabled-bg: transparent;
+	--bs-btn-border-color: transparent;
+	--bs-btn-hover-border-color: transparent;
+	--bs-btn-active-border-color: transparent;
 	--bs-btn-disabled-border-color: transparent;
+	position: relative;
+	isolation: isolate;
+	font-weight: 800;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -1px .15em;
+		z-index: -1;
+		transform: skewX(-10deg);
+		border-radius: inherit;
+		background:
+			linear-gradient(55deg, #ffffff40 14%, transparent 14%),
+			linear-gradient(120deg, transparent 73%, #ffffff52 73% 82%, transparent 82%),
+			var(--ba-sky);
+	}
+
+	&:hover::before {
+		filter: brightness(1.07);
+	}
+
+	&:active::before {
+		filter: brightness(.95);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ba-navy);
+		outline-offset: 3px;
+		box-shadow: none;
+	}
+
+	&:is(:disabled, .disabled)::before {
+		background: #e1eaf2;
+	}
 }
 
 .btn-outline-primary,
@@ -167,6 +199,8 @@ main > h1::before {
 	--bs-btn-color: var(--ba-navy);
 	--bs-btn-border-color: #a5cbe1;
 	--bs-btn-hover-bg: #eaf4ff;
+	--bs-btn-hover-border-color: var(--ba-sky);
+	--bs-btn-active-border-color: #419dc6;
 	--bs-btn-hover-color: var(--ba-navy);
 	--bs-btn-active-bg: var(--ba-sky);
 	--bs-btn-active-color: var(--ba-navy);

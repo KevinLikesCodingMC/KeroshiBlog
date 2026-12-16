@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh" th:lang="${#locale.language}">
+<head>
+	<th:block th:replace="~{fragments :: meta}"></th:block>
+	<th:block th:replace="~{fragments :: resources}"></th:block>
+
+	<title>MDXEditor</title>
+</head>
+<body>
+
+<div th:replace="~{fragments :: header-blog}"></div>
+
+<div class="container py-4">
+	<h1>MDXEditor</h1>
+	<div id="mdxEditor" class="border rounded"></div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

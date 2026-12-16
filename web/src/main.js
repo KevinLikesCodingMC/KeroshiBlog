@@ -13,6 +13,10 @@ import "./article/view.js";
 
 import "./editor/codemirror.js";
 
+if (document.getElementById("mdxEditor")) {
+	import("./editor/mdxeditor.jsx");
+}
+
 document.querySelectorAll('#theme-menu button').forEach(button => {
 	button.addEventListener('click', () => {
 		if (button.getAttribute('aria-pressed') === 'true') return;

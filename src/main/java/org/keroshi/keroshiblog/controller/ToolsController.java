@@ -9,4 +9,9 @@ public class ToolsController {
 	public String toolCodemirror() {
 		return "tools/codemirror";
 	}
+
+	@RequestMapping("tools/mdxeditor")
+	public String toolMdxEditor() {
+		return "tools/mdxeditor";
+	}
 }

@@ -32,6 +32,7 @@
 						<button type="button" class="nav-link" data-bs-toggle="menu" aria-expanded="false" th:text="#{tools.tools}"></button>
 						<div class="menu">
 							<a class="menu-item" th:href="@{/tools/codemirror}">Codemirror</a>
+							<a class="menu-item" th:href="@{/tools/mdxeditor}">MDXEditor</a>
 						</div>
 					</div>
 					<th:block th:if="${!admin and currentUser != null}">

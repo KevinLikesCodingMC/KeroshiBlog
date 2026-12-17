@@ -15,6 +15,7 @@
 	<input type="hidden" id="contentInput"
 		   th:value="${article.content}">
 
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
 		<div>
 			<span class="text-muted">
 				<span th:text="#{article.published_at}"></span>
@@ -23,8 +24,13 @@
 			<span class="text-muted">
 				<span th:text="#{article.updated_at}"></span>
 				<time th:replace="~{fragments :: article-time(${article.updateTime})}"></time>
-			</span><br>
+			</span>
 		</div>
+		<a th:if="${currentUser != null and (currentUser.admin or currentUser.id == article.authorId)}"
+		   class="btn btn-sm btn-primary"
+		   th:href="@{/article/edit/{id}(id=${article.id})}"
+		   th:text="#{article.article_edit}"></a>
+	</div>
 </div>
 
 <div th:replace="~{fragments :: footer}"></div>

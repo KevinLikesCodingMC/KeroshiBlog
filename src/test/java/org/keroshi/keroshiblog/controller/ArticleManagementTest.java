@@ -16,6 +16,7 @@ import java.time.Instant;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -63,6 +64,31 @@ class ArticleManagementTest {
 		mockMvc.perform(get("/api/article/list/me").sessionAttr("userId", admin.getId()))
 				.andExpect(jsonPath("$.data", hasSize(1)))
 				.andExpect(jsonPath("$.data[0].authorName").value("admin"));
+	}
+
+	@Test
+	void onlyAuthorAndAdminSeeEditLinkOnPublicArticle() throws Exception {
+		User author = createUser("author", false);
+		User admin = createUser("admin", true);
+		User reader = createUser("reader", false);
+		articleService.createArticle(author);
+		var article = articleService.getAllArticles().getFirst();
+		article.setHidden(false);
+
+		var csrf = new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "test-token");
+		String url = "/article/view/" + article.getId();
+		var link = containsString("href=\"/article/edit/" + article.getId() + "\"");
+		for (User user : new User[]{author, admin}) {
+			mockMvc.perform(get(url).sessionAttr("userId", user.getId()).requestAttr("_csrf", csrf))
+					.andExpect(status().isOk())
+					.andExpect(content().string(link));
+		}
+		mockMvc.perform(get(url).sessionAttr("userId", reader.getId()).requestAttr("_csrf", csrf))
+				.andExpect(status().isOk())
+				.andExpect(content().string(not(link)));
+		mockMvc.perform(get(url).requestAttr("_csrf", csrf))
+				.andExpect(status().isOk())
+				.andExpect(content().string(not(link)));
 	}
 
 	@Test

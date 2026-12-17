@@ -8,3 +8,7 @@
 	width: max-content;
 	min-width: 100%;
 }
+
+pre > code {
+	tab-size: 4;
+}

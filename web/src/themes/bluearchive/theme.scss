@@ -53,6 +53,12 @@ body {
 	background: #eaf4ff;
 }
 
+@media (width < 576px) {
+	.keroshi-navbar-primary {
+		padding-top: 1rem;
+	}
+}
+
 .keroshi-navbar-menu {
 	--bs-dropdown-padding-x: .35rem;
 	--bs-dropdown-border-color: #c6e3f3;

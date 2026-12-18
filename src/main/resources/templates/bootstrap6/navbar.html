@@ -13,6 +13,7 @@
 			</div>
 			<div class="drawer-body">
 				<div class="navbar-nav me-auto">
+					<a th:if="${admin}" class="nav-link" th:href="@{/}" th:text="#{navigation.backToSite}"></a>
 					<a th:unless="${admin}" class="nav-link" th:href="@{/article/list}" th:text="#{article.list}"></a>
 					<div>
 						<button type="button" class="nav-link" data-bs-toggle="menu" aria-expanded="false" th:text="#{setting.language}"></button>

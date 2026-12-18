@@ -11,6 +11,9 @@
 
 			<div class="keroshi-navbar-content" id="top-bar">
 				<ul class="keroshi-navbar-links keroshi-navbar-primary">
+					<li class="keroshi-navbar-item">
+						<a class="keroshi-navbar-link" th:href="@{/}" th:text="#{navigation.backToSite}"></a>
+					</li>
 					<li class="keroshi-navbar-item keroshi-navbar-dropdown">
 						<a class="keroshi-navbar-link keroshi-navbar-menu-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 							<span th:text="#{setting.language}"></span>
